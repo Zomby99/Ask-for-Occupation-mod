@@ -1,0 +1,127 @@
+﻿ask_for_occupation = {
+	type = diplomacy
+	category = CATEGORY_FRIENDLY_ACTIONS
+
+	use_enroute = no
+
+	potential = {
+		scope:actor = {
+			at_war = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		column = {
+			data = name
+		}
+		visible = {
+			NOT = { is_at_war_with = scope:actor }
+			any_current_war = {
+				is_in_war = scope:actor
+			}
+		}
+		enabled = {
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = location
+		target_flag = target
+
+		interaction_source_list = {
+			scope:recipient = {
+				every_controlled_location = {
+					limit = {
+						owner = {
+							is_at_war_with = scope:recipient
+							is_at_war_with = scope:actor
+						}
+					}
+					add_to_list = source
+				}
+			}
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = location
+		target_flag = target
+
+		interaction_source_list = {
+			scope:recipient = {
+				every_controlled_location = {
+					add_to_list = source
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:target
+			}
+			scope:target = {
+				transfer_location_occupation = scope:actor
+			}
+		}
+	}
+
+	accept = {
+		if = {
+			limit = { exists = scope:recipient }
+			add = {
+				desc = "THEIR_OPINION_TOOLTIP"
+				value = "scope:recipient.opinion(scope:actor)"
+				if = {
+					limit = {
+						scope:recipient = {
+							"opinion(scope:actor)" > 0
+						}
+					}
+					divide = 10
+				}
+				else = {
+					divide = 5
+				}
+			}
+			add = {
+				scope:actor = {
+					value = modifier:diplomatic_reputation
+					multiply = 3
+				}
+			}
+			add = {
+				scope:recipient = {
+					value = "trust(scope:actor)"
+					divide = 5
+				}
+			}
+		}
+	}
+
+	diplo_chance = {
+
+		location_value = -80
+		base_location_value = -20
+		base = -10
+		core = 1
+		opinion = 0.1
+
+		same_culture = 1
+		same_religion = 1
+
+		different_culture = -1
+		different_religion_group = -1
+
+		province_distance = 1
+		conquer_desire = -0.1
+
+		trust_in_actor = 0.5
+	}
+
+
+}

@@ -1,0 +1,166 @@
+lateralview = {
+	name = "ask_for_occupation_action_view"
+
+	blockoverride "panel_header" {
+		window_header_alt = {
+			using = bg_main_inner_alt
+			blockoverride "window_header_alt_color_texture"{
+				using = color_default_brown_texture
+			}
+
+			blockoverride "header_text" {
+				text = "[AskForOccupationActionView.GetHeaderTitle]"
+			}
+		}
+	}
+
+	blockoverride "panel_content" {
+		vbox = {
+			using = layoutpolicy_expanding
+			using = bg_main_inner_alt
+			using = window_main_tabs_margin_alt
+
+			vbox = {
+				using = layoutpolicy_expanding
+				margin = { 10 0 }
+				margin_bottom = 10
+				spacing = 10
+
+				filtered_sorted_list = {
+					datacontext = "[AskForOccupationActionView.GetLocationsSortSearch]"
+
+					blockoverride "scroll_list_is_empty" {
+						visible = "[IsDataModelEmpty(AskForOccupationActionView.GetPossibleLocations)]"
+					}
+
+					blockoverride "scroll_list_is_empty_text" {
+						text = "ask_for_occupation_no_locations"
+					}
+
+					blockoverride "sort_buttons_filtered_list" {
+						sort_by_key_button = {
+							name = "name"
+							using = layoutpolicy_expanding
+						}
+
+						sort_by_key_button = {
+							name = "population"
+							layoutpolicy_vertical = expanding
+							size = { 105 -1 }
+						}
+					}
+
+					blockoverride "scroll_list_content" {
+						addcolumn = 100%
+						addrow = 37
+
+						datamodel = "[AskForOccupationActionView.GetPossibleLocations]"
+
+						item = {
+							card_list_button = {
+								minimumsize = {510 37}
+								maximumsize = {510 37}
+
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "SELECT_LOCATION"
+									on_action = "[AskForOccupationActionView.ToggleLocation(Location.Self)]"
+								}
+
+								using = layoutpolicy_expanding
+								using = bg_card_header_01
+
+								hbox = {
+									margin = {10 0}
+									spacing = 5
+
+									button_checkbox_alt = {
+										size = { 20 20 }
+										tooltip_enabled = no
+										checked = "[AskForOccupationActionView.IsSelected(Location.Self)]"
+										onclick = "[AskForOccupationActionView.ToggleLocation(Location.Self)]"
+										allow_outside = yes
+									}
+
+									hbox = {
+										layoutpolicy_horizontal = expanding
+										spacing = 25
+
+										hbox = {
+											minimumsize = { 200 32 }
+											margin = { 5 0 }
+											spacing = 10
+
+											icon = {
+												size = { 18 18 }
+												texture = "[Location.GetRankIcon]"
+											}
+
+											text_single = {
+												size = { 180 20 }
+												autoresize = no
+												text = "[Location.GetNameWithNoTooltip]"
+												default_format = "#yellow_titles"
+											}
+										}
+
+										hbox = {
+											size = { 100 32 }
+											margin = { 5 0 }
+											spacing = 10
+
+											icon = {
+												size = { 20 20 }
+												texture = "gfx/interface/icons/map_modes/population.dds"
+											}
+
+											text_single = {
+												size = { 42 20 }
+												autoresize = no
+												text = "[Location.GetTotalPopulation]"
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 10
+					margin = { 5 10 }
+
+					expand = {}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						using = bg_number_container_bckg
+						margin = { 5 10 }
+
+						button_regular = {
+							layoutpolicy_horizontal = expanding
+							size = { -1 30 }
+
+							text_single = {
+								maximumsize = {120 -1}
+								parentanchor = center
+								text = "ask_for_occupation"
+							}
+
+							action_tooltip = {
+								click_type = left
+								click_mode = confirm
+								title = "ask_for_occupation"
+								enabled = "[AskForOccupationActionView.CanSend]"
+								on_action = "[AskForOccupationActionView.OnSend]"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
